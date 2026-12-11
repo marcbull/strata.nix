@@ -56,7 +56,11 @@ cudaPackages.backendStdenv.mkDerivation {
     CUDAToolkit_LIBRARY_ROOT = cudaPackages.cudatoolkit;
   };
 
-  buildFlags = [ "--target" "strata" "--target" "strata-device" ];
+  buildPhase = ''
+    runHook preBuild
+    cmake --build . --target strata strata-device --parallel "$NIX_BUILD_CORES"
+    runHook postBuild
+  '';
 
   installPhase = ''
     runHook preInstall
