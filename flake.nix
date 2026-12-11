@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     strata = {
-      url = "github:Niko1221/Strata/main";
+      url = "github:Niko1221/Strata/v0.2.29";
       flake = false;
     };
     llama-pinned = {
@@ -26,12 +26,12 @@
           projectLine = builtins.head (builtins.filter
             (l: builtins.match "project\\(strata VERSION.*" l != null)
             (nixpkgs.lib.splitString "\n"
-              (builtins.readFile (strata + "/CMakeLists.txt"))));
+              (builtins.readFile (strata + "/engine/CMakeLists.txt"))));
         in
         builtins.head (builtins.match "project\\(strata VERSION ([0-9.]+).*" projectLine);
 
       ggmlPin = builtins.head (builtins.match "([0-9a-f]+).*"
-        (builtins.readFile (strata + "/third_party/ggml/VERSION.txt")));
+        (builtins.readFile (strata + "/engine/third_party/ggml/VERSION.txt")));
 
       pinChecked =
         if (llama-pinned.rev or "") == ggmlPin then true

@@ -19,6 +19,7 @@ cudaPackages.backendStdenv.mkDerivation {
   pname = "strata-engine";
   inherit version;
   inherit src;
+  cmakeDir = "../engine";
   strictDeps = true;
 
   nativeBuildInputs = [

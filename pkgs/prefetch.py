@@ -34,7 +34,7 @@ SHARE = Path(os.environ.get("STRATA_SHARE", "")) if os.environ.get("STRATA_SHARE
 if SHARE is None:
     sys.exit("strata-prefetch: STRATA_SHARE is not set (run it through the strata package's wrapper)")
 
-TOOLS = SHARE / "tools"
+TOOLS = SHARE / "terminal" / "tools"
 sys.path.insert(0, str(TOOLS))
 
 HF_TOKEN_ENV = ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN")
@@ -421,18 +421,18 @@ def main() -> int:
         run_tool("mtp_pack.py", "--src", mtp, "--experts", "q2_0", "--out", mtp / "mtp-q2_0.gguf")
         run_tool("mtp_rt.py", "--gguf", mtp / "mtp-q2_0.gguf", "--out", rt)
         if not (rt / "draft_vocab.bin").exists():
-            shutil.copyfile(SHARE / "data" / "draft_vocab.bin", rt / "draft_vocab.bin")
+            shutil.copyfile(SHARE / "terminal" / "data" / "draft_vocab.bin", rt / "draft_vocab.bin")
         ok(f"MTP ready: {rt}")
     else:
         if not (rt / "draft_vocab.bin").exists():
-            shutil.copyfile(SHARE / "data" / "draft_vocab.bin", rt / "draft_vocab.bin")
+            shutil.copyfile(SHARE / "terminal" / "data" / "draft_vocab.bin", rt / "draft_vocab.bin")
         ok(f"MTP already prepared: {rt}")
 
     args = [
         "--pack", str(pack),
         "--native", str(shard1),
         "--ple-gguf", str(ple),
-        "--expert-profile", str(SHARE / "data" / fam["profile"]),
+        "--expert-profile", str(SHARE / "terminal" / "data" / fam["profile"]),
         "--expert-cache", "auto",
         "--prefill", "auto",
         "--spec", "4",

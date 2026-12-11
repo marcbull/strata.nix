@@ -65,7 +65,7 @@ cudaPackages.backendStdenv.mkDerivation {
   configurePhase = ''
     runHook preConfigure
     cd "$NIX_BUILD_TOP"
-    cmake -S ${src}/tools/vision -B build -G Ninja \
+    cmake -S ${src}/terminal/tools/vision -B build -G Ninja \
       -DCMAKE_BUILD_TYPE=Release \
       -DLLAMA_DIR=$NIX_BUILD_TOP/llama \
       -DSTRATA_VISION_CUDA=ON \
