@@ -188,7 +188,9 @@ in
       after = [ "network-online.target" ];
       path = [ cfg.package ];
 
-      environment = lib.optionalAttrs (cfg.gpus != [ ]) {
+      environment = {
+        STRATA_PYTHON = "${pkgs.python3}/bin/python3";
+      } // lib.optionalAttrs (cfg.gpus != [ ]) {
         CUDA_DEVICE_ORDER = "PCI_BUS_ID";
         CUDA_VISIBLE_DEVICES = lib.concatStringsSep "," cfg.gpus;
       };

@@ -53,8 +53,11 @@ let
   # path string of the writeShellScript derivation; interpolating it below builds it and greps it.
   unIf = v: if (v ? _type && v._type == "if") then (if v.condition then v.content else "") else v;
   psGood = unIf good.systemd.services.strata.preStart;
+  pythonConfigured =
+    good.systemd.services.strata.environment.STRATA_PYTHON == "${pkgs.python3}/bin/python3";
 in
-runCommand "strata-module-extra-args" { } ''
+if !pythonConfigured then throw "strata-module-extra-args: STRATA_PYTHON is not configured"
+else runCommand "strata-module-extra-args" { } ''
   grep -q -- "--extra-arg=--kv" ${psGood}
   grep -q -- "--extra-arg=int8" ${psGood}
   touch $out
